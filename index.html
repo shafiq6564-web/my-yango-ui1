@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yango — Clone (HTML + CSS)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --brand: #00b159;
+            /* green similar to ride apps */
+            --dark: #0b1420;
+            --muted: #6b7785;
+            --card: #ffffff;
+            --glass: rgba(255, 255, 255, 0.06);
+            --maxw: 1100px;
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+            color: var(--dark);
+            background: linear-gradient(180deg, #f6f8fb 0%, #eef3f8 100%);
+        }
+        
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+        /* -- page container -- */
+        
+        .container {
+            max-width: var(--maxw);
+            margin: 28px auto;
+            padding: 0 20px
+        }
+        /* header */
+        
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+        
+        .logo .brand {
+            font-family: 'Oswald', sans-serif;
+            font-size: 22px;
+            color: var(--brand);
+            letter-spacing: 1px
+        }
+        
+        nav {
+            display: flex;
+            gap: 18px;
+            align-items: center
+        }
+        
+        nav a {
+            color: var(--muted);
+            font-weight: 600
+        }
+        
+        .cta {
+            background: var(--brand);
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 700
+        }
+        /* hero */
+        
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 28px;
+            align-items: stretch;
+            margin-top: 14px
+        }
+        
+        .hero-left {
+            padding: 28px;
+            background: linear-gradient(180deg, #ffffff, #f7fafc);
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(20, 30, 40, 0.06)
+        }
+        
+        .headline {
+            font-family: 'Oswald', sans-serif;
+            font-size: 34px;
+            margin: 0 0 8px
+        }
+        
+        .sub {
+            color: var(--muted);
+            margin-bottom: 18px
+        }
+        /* booking card */
+        
+        .card {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 16px;
+            border: 1px solid rgba(12, 18, 24, 0.04)
+        }
+        
+        .book-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+        
+        .row {
+            display: flex;
+            gap: 10px
+        }
+        
+        .input {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(12, 18, 24, 0.06);
+            flex: 1;
+            font-weight: 600
+        }
+        
+        .select {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(12, 18, 24, 0.06);
+            background: #fff
+        }
+        
+        .btn-book {
+            background: var(--brand);
+            color: #fff;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer
+        }
+        /* map / preview */
+        
+        .hero-right {
+            background: linear-gradient(180deg, #eef7f2, #e6fbef);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+        
+        .map {
+            flex: 1;
+            border-radius: 8px;
+            background-image: radial-gradient(circle at 20% 20%, rgba(0, 0, 0, 0.04), transparent 2px), linear-gradient(90deg, #dff6e8, #dfeffb);
+            min-height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-weight: 700
+        }
+        
+        .cars {
+            display: flex;
+            gap: 10px
+        }
+        
+        .car {
+            background: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(12, 18, 24, 0.04)
+        }
+        
+        .car .type {
+            font-weight: 700
+        }
+        
+        .car .price {
+            margin-left: auto;
+            color: var(--brand);
+            font-weight: 800
+        }
+        /* features */
+        
+        .features {
+            display: flex;
+            gap: 14px;
+            margin-top: 22px
+        }
+        
+        .feature {
+            flex: 1;
+            background: var(--card);
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(12, 18, 24, 0.04);
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+        
+        .icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--glass);
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+        /* footer */
+        
+        footer {
+            margin-top: 28px;
+            padding: 18px 0;
+            color: var(--muted);
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+        /* responsive */
+        
+        @media (max-width:980px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            .hero-right {
+                order: 2
+            }
+        }
+        
+        @media (max-width:520px) {
+            .headline {
+                font-size: 26px
+            }
+            nav {
+                display: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="24" height="24" rx="6" fill="#00b159"/>
+          <path d="M6 13c0-3.3137 2.6863-6 6-6s6 2.6863 6 6c0 1.627-0.69 3.1-1.78 4.12L12 21l-8.22-3.88C6.69 16.1 6 14.627 6 13z" fill="#fff"/>
+        </svg>
+                <div>
+                    <div class="brand">YANGO</div>
+                    <div style="font-size:12px;color:var(--muted)">Ride. Fast & Easy</div>
+                </div>
+            </div>
+
+            <nav>
+                <a href="#">How it works</a>
+                <a href="#">Pricing</a>
+                <a href="#">Business</a>
+                <a class="cta" href="#">Log in</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="hero-left">
+                    <h1 class="headline">Book a ride in seconds</h1>
+                    <p class="sub">Fast, safe and affordable rides — request your driver and get moving. This is a simple, beginner-friendly clone UI.</p>
+
+                    <div class="card" aria-labelledby="bookTitle">
+                        <h3 id="bookTitle" style="margin:0 0 10px">Where to?</h3>
+                        <form class="book-form" onsubmit="event.preventDefault(); alert('Booking simulated — UI clone only');">
+                            <input class="input" type="text" placeholder="Pickup location (e.g. Home)" value="Current location" />
+                            <input class="input" type="text" placeholder="Drop-off location (e.g. Airport)" />
+
+                            <div class="row">
+                                <select class="select">
+                  <option>Now</option>
+                  <option>In 10 minutes</option>
+                  <option>Schedule</option>
+                </select>
+                                <select class="select">
+                  <option>1 passenger</option>
+                  <option>2 passengers</option>
+                  <option>3 passengers</option>
+                </select>
+                            </div>
+
+                            <div style="display:flex;gap:10px;margin-top:8px">
+                                <button class="btn-book" type="submit">Request Yango</button>
+                                <button class="btn-book" style="background:#fff;color:var(--brand);border:1px solid rgba(0,177,89,0.12)" type="button">Estimate fare</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="features">
+                        <div class="feature">
+                            <div class="icon">🚗</div>
+                            <div>
+                                <div style="font-weight:700">Quick picks</div>
+                                <div style="color:var(--muted);font-size:13px">Choose a car and go</div>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="icon">💳</div>
+                            <div>
+                                <div style="font-weight:700">Cashless</div>
+                                <div style="color:var(--muted);font-size:13px">Pay by card or app wallet</div>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="icon">🛡️</div>
+                            <div>
+                                <div style="font-weight:700">Safe rides</div>
+                                <div style="color:var(--muted);font-size:13px">Driver background checks</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <aside class="hero-right">
+                    <div class="card" style="padding:12px">
+                        <div style="display:flex;justify-content:space-between;align-items:center">
+                            <div style="font-weight:800">Available now</div>
+                            <div style="color:var(--muted);font-size:13px">Nearby cars: 18</div>
+                        </div>
+
+                        <div class="map" role="img" aria-label="map placeholder">
+                            MAP PREVIEW
+                        </div>
+
+                        <div class="cars">
+                            <div class="car">
+                                <div style="width:44px;height:44px;border-radius:8px;background:linear-gradient(180deg,#fff,#f3f6f8);display:flex;align-items:center;justify-content:center">🚗</div>
+                                <div>
+                                    <div class="type">Economy</div>
+                                    <div style="font-size:13px;color:var(--muted)">4 min • 3 km</div>
+                                </div>
+                                <div class="price">PKR 200</div>
+                            </div>
+
+                            <div class="car">
+                                <div style="width:44px;height:44px;border-radius:8px;background:linear-gradient(180deg,#fff,#f3f6f8);display:flex;align-items:center;justify-content:center">🚕</div>
+                                <div>
+                                    <div class="type">Comfort</div>
+                                    <div style="font-size:13px;color:var(--muted)">2 min • 1.2 km</div>
+                                </div>
+                                <div class="price">PKR 320</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-top:10px;padding:12px;display:flex;gap:12px;align-items:center;justify-content:space-between">
+                        <div style="display:flex;gap:12px;align-items:center">
+                            <div style="width:56px;height:56px;border-radius:10px;background:linear-gradient(180deg,#fff,#f8fbf8);display:flex;align-items:center;justify-content:center">📱</div>
+                            <div>
+                                <div style="font-weight:700">Get the app</div>
+                                <div style="color:var(--muted);font-size:13px">Download for faster bookings</div>
+                            </div>
+                        </div>
+                        <div style="display:flex;gap:8px">
+                            <button class="btn-book" style="padding:8px 10px">App Store</button>
+                            <button class="btn-book" style="padding:8px 10px">Google Play</button>
+                        </div>
+                    </div>
+
+                </aside>
+            </section>
+        </main>
+
+        <footer>
+            <div>© <strong>Yango Clone</strong> — This is a UI clone for learning and practice only.</div>
+            <div style="display:flex;gap:12px">
+                <a href="#">Terms</a>
+                <a href="#">Privacy</a>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>
